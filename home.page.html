@@ -1,0 +1,28 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Exercícios RadioButton e Alert
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div id="container">
+    <strong>Cálculo de Desconto</strong>
+    <ion-input label="Valor Original da Compra" labelPlacement="floating"
+    placeholder="Digite apenas números" type="number" [(ngModel)]="valorOriginal"></ion-input>
+
+    <ion-radio-group value="desconto" [(ngModel)]="desconto">
+    <ion-radio value="vista">Crédito a vista: 5% de desconto</ion-radio><br />
+    <ion-radio value="credito">Crédito a prazo: sem descontos</ion-radio><br />
+    <ion-radio value="pix">Pix: 15% de desconto</ion-radio>
+    </ion-radio-group>
+
+    <ion-alert trigger="verDesconto" header="Desconto e Valor Final" message="Você teve um desconto de
+    R${{descontoValor}} e a sua compra foi R${{valorFinal}}" [buttons]="alerta"></ion-alert>
+
+    <ion-button expand="block" id="verDesconto" (click)="calcular()">Calcular</ion-button>
+  </div>
+
+</ion-content>
